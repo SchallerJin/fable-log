@@ -275,7 +275,7 @@ console.log('ColoredConsoleLogger:', typeof ColoredConsoleLogger);
 
 ## Best Practices
 
-1. **Handle Errors Gracefully**: Log providers should not throw exceptions that break the application
+1. **Handle Errors Gracefully**: Log providers should not throw exceptions that break the application. `JSON.stringify` throws for some objects, such as one that contains itself or a BigInt. Use `this.stringifyObject(pObject)` from the base logger instead: it returns the JSON, or a note that says why there is none (see the [API Reference](api-reference.md))
 2. **Consider Performance**: Logging should be fast; use buffering for slow destinations
 3. **Implement Cleanup**: Provide methods to flush buffers and close connections
 4. **Use the UUID**: The `loggerUUID` helps identify log sources in multi-stream setups

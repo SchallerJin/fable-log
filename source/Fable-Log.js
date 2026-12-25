@@ -3,6 +3,7 @@
 */
 
 const libFableServiceProviderBase = require('fable-serviceproviderbase').CoreServiceProviderBase;
+const libStringify = require('./Fable-Log-Stringify.js');
 
 const libPackage = require('../package.json');
 
@@ -169,7 +170,7 @@ class FableLog extends libFableServiceProviderBase
 
 	logTime(pMessage, pDatum)
 	{
-		let tmpMessage = (typeof(pMessage) !== 'undefined') ? pMessage : 'Time';
+		let tmpMessage = (typeof(pMessage) !== 'undefined') ? libStringify.stringifyMessage(pMessage) : 'Time';
 		let tmpTime = new Date();
 		this.info(`${tmpMessage} ${tmpTime} (epoch ${+tmpTime})`, pDatum);
 	}
@@ -189,7 +190,7 @@ class FableLog extends libFableServiceProviderBase
 	// Log the delta between a timestamp, and now with a message
 	logTimeDelta(pTimeDelta, pMessage, pDatum)
 	{
-		let tmpMessage = (typeof(pMessage) !== 'undefined') ? pMessage : 'Time Measurement';
+		let tmpMessage = (typeof(pMessage) !== 'undefined') ? libStringify.stringifyMessage(pMessage) : 'Time Measurement';
 		let tmpDatum = (typeof(pDatum) === 'object') ? pDatum : {};
 
 		let tmpEndTime = +new Date();
@@ -199,7 +200,7 @@ class FableLog extends libFableServiceProviderBase
 
 	logTimeDeltaHuman(pTimeDelta, pMessage, pDatum)
 	{
-		let tmpMessage = (typeof(pMessage) !== 'undefined') ? pMessage : 'Time Measurement';
+		let tmpMessage = (typeof(pMessage) !== 'undefined') ? libStringify.stringifyMessage(pMessage) : 'Time Measurement';
 
 		let tmpEndTime = +new Date();
 

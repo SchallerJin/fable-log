@@ -2,6 +2,9 @@ const libConsoleLog = require('./Fable-Log-Logger-Console.js');
 const libFS = require('fs');
 const libPath = require('path');
 
+// How much text goes to the file in one string, about.  The lines that wait for a busy file can be more than fits in a string.
+const MAXIMUM_WRITE_LENGTH = 10000000;
+
 class SimpleFlatFileLogger extends libConsoleLog
 {
 	constructor(pLogStreamSettings, pFableLog)
@@ -82,6 +85,13 @@ class SimpleFlatFileLogger extends libConsoleLog
 				{
 					tmpConstructedBufferOutputString += `${tmpObjectStrings[i]}\n`;
 				}
+
+				if (tmpConstructedBufferOutputString.length > MAXIMUM_WRITE_LENGTH)
+				{
+					// The writer keeps what it gets, in order.  Whether it has to drain first is asked once, after the last write.
+					this.fileWriter.write(tmpConstructedBufferOutputString, 'utf8');
+					tmpConstructedBufferOutputString = '';
+				}
 			}
 
 			if (!this.fileWriter.write(tmpConstructedBufferOutputString, 'utf8'))
@@ -106,7 +116,7 @@ class SimpleFlatFileLogger extends libConsoleLog
 		// Write out the object on a separate line if it is passed in
 		if (typeof(pObject) !== 'undefined')
 		{
-			this.logObjectStrings.push(JSON.stringify(pObject, null, 4));
+			this.logObjectStrings.push(this.stringifyObject(pObject, 4));
 		}
 		else
 		{

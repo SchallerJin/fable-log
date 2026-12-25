@@ -4,6 +4,8 @@
 
 Transform all logged data objects before they're written to streams. This is useful for adding consistent metadata to every log entry.
 
+The decorator is your own code, and it runs inside the log call. An exception it does not catch comes out of the log call.
+
 ### Basic Decoration
 
 ```javascript

@@ -98,7 +98,7 @@ log.info('decorated info', { userId: 42 });
 
 ## Logging Methods
 
-All logging methods accept a message and optional data object.
+All logging methods accept a message and optional data object. They never throw because of either one: what cannot be printed is replaced by a note. See [How Objects Are Printed](providers.md).
 
 ### trace(message, datum)
 
@@ -323,6 +323,17 @@ const provider = new CapturingProvider({}, null);
 provider.write('info', 'hello', { from: 'demo' });
 console.log('captured:', provider.captured);
 ```
+
+#### stringifyObject(object, indent)
+
+Get the JSON of an object for the log. It never throws: for an object that has no JSON it returns a note that says why, such as `[Object not printed: Do not know how to serialize a BigInt]`. Use it in `write()` in place of `JSON.stringify(object, null, indent)`.
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `object` | any | The object to print |
+| `indent` | number | How many spaces to indent each level with. Without it, the JSON is on one line (optional) |
+
+Very large objects are not indented, or get a note as well. See [How Objects Are Printed](providers.md) for the sizes. Like `JSON.stringify`, it returns `undefined` for something JSON has no text for, such as a function.
 
 #### generateInsecureUUID()
 

@@ -1,4 +1,5 @@
 let libBaseLogger = require('./Fable-Log-BaseLogger.js');
+let libStringify = require('./Fable-Log-Stringify.js');
 
 class ConsoleLogger extends libBaseLogger
 {
@@ -43,7 +44,7 @@ class ConsoleLogger extends libBaseLogger
 			tmpTimeStamp = +new Date();
 		}
 
-		let tmpLogLine = `${tmpTimeStamp}${this.prefixCache[pLevel]}${pLogText}`;
+		let tmpLogLine = `${tmpTimeStamp}${this.prefixCache[pLevel]}${libStringify.stringifyMessage(pLogText)}`;
 
 		if (this._OutputLogLinesToConsole)
 		{
@@ -53,7 +54,7 @@ class ConsoleLogger extends libBaseLogger
 		// Write out the object on a separate line if it is passed in
 		if (this._OutputObjectsToConsole && (typeof(pObject) !== 'undefined'))
 		{
-			console.log(JSON.stringify(pObject, null, 2));
+			console.log(this.stringifyObject(pObject, 2));
 		}
 
 		// Provide an easy way to be overridden and be consistent

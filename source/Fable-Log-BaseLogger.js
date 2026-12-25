@@ -6,6 +6,7 @@
 */
 
 const libFableServiceProviderBase = require('fable-serviceproviderbase').CoreServiceProviderBase;
+const libStringify = require('./Fable-Log-Stringify.js');
 
 class BaseLogger extends libFableServiceProviderBase
 {
@@ -85,6 +86,12 @@ class BaseLogger extends libFableServiceProviderBase
 	fatal(pLogText, pLogObject)
 	{
 		this.write("fatal", pLogText, pLogObject);
+	}
+
+	// The JSON of an object for the log, or a note that says why there is none.  JSON.stringify throws for some objects; this never does.
+	stringifyObject(pLogObject, pIndent)
+	{
+		return libStringify.stringifyObject(pLogObject, pIndent);
 	}
 
 	write(pLogLevel, pLogText, pLogObject)

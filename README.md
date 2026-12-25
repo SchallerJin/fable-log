@@ -20,6 +20,7 @@ Although there's no shortage of logging libraries, the effort to set up consiste
 - **Extensible Providers** - Create custom log providers for any destination
 - **Time Tracking** - Built-in methods for timing and profiling operations
 - **Datum Decoration** - Transform log data before output
+- **Never Throws** - A message or an object that cannot be printed is replaced by a short note
 - **Zero Configuration** - Works out of the box with sensible defaults
 
 ## Installation
@@ -108,6 +109,17 @@ log.initialize();
     path: './logs/app.log'
 }
 ```
+
+### Objects That Cannot Be Printed
+
+Both providers print the data object as indented JSON. Some objects have no JSON, for example one that contains itself or a BigInt. The message is written all the same, with a note in place of the object:
+
+```
+2024-01-15T10:30:00.000Z [info] (MyApp): Saving the record
+[Object not printed: Do not know how to serialize a BigInt]
+```
+
+Very large objects are printed on one line instead of indented. See [Log Providers](./docs/providers.md) for the sizes.
 
 ## Time Tracking
 
